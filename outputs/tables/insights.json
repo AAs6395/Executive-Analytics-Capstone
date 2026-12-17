@@ -1,0 +1,158 @@
+{
+  "insights": [
+    {
+      "id": 1,
+      "short": "Deep discounts",
+      "kind": "profit",
+      "title": "Discounts of 20%+ earn about half the margin of everything else",
+      "finding": "31% of orders now carry a 20%+ discount (up from 22% a year earlier). Those orders earn a 17% margin versus 33% for everything else, and $818K of net revenue (27%) depends on them.",
+      "recommendation": "Cap standard discounts at 15%; require manager approval above that and route clearance to a dedicated programme.",
+      "impact": {
+        "low": 8137.895124999981,
+        "base": 42289.114,
+        "high": 65056.593249999976
+      },
+      "assumptions": [
+        "All 20%+ orders are repriced to a 15% discount.",
+        "Low / base / high = 65% / 80% / 90% of those orders still happen at the higher price.",
+        "Unit costs unchanged; competitor prices unchanged."
+      ],
+      "limitations": [
+        "Price elasticity is assumed, not measured - an A/B test in one region should confirm retention.",
+        "Discount depth may be a response to stock levels or competitors that this data cannot show."
+      ],
+      "evidence": {
+        "margin_deep": 0.17088545261891944,
+        "margin_other": 0.32963622227310946,
+        "deep_share_now": 0.309226696918132,
+        "deep_share_prior": 0.21866551313939656,
+        "deep_revenue": 818388.6799999999
+      }
+    },
+    {
+      "id": 2,
+      "short": "Regional gap",
+      "kind": "profit",
+      "title": "South keeps 5.0 fewer points of margin than the other regions",
+      "finding": "South margin is 24.7% versus 29.6% in the other regions. 40% of its orders are 20%+ discounts (others: 29%) and its cost of goods is 65.6% of list-price value versus 62.8% elsewhere - so both discounting and unit cost contribute.",
+      "recommendation": "Review South discount authority and renegotiate or re-route fulfilment; set a regional margin floor in monthly reviews.",
+      "impact": {
+        "low": 7605.215753969892,
+        "base": 12168.345206351827,
+        "high": 18252.51780952774
+      },
+      "assumptions": [
+        "South closes 25% / 40% / 60% of its margin gap to the other regions.",
+        "Revenue in the region is held at last-12-month level."
+      ],
+      "limitations": [
+        "Discounting (Insight 1) and cost drivers overlap - totals are haircut by 20% to avoid double counting.",
+        "Cost differences could reflect product mix or freight terms not captured in the dataset."
+      ],
+      "evidence": {
+        "region": "South",
+        "margin": 0.24695805193383988,
+        "margin_rest": 0.2964974931602329,
+        "gap_pts": 4.9539441226393,
+        "deep_share": 0.4
+      }
+    },
+    {
+      "id": 3,
+      "short": "At-risk customers",
+      "kind": "profit",
+      "title": "360 frequent, high-value customers have gone quiet",
+      "finding": "These customers historically generated about $208K of profit per year but have not ordered recently. Revenue is concentrated: the top 20% of active customers produce 58% of net revenue, so losing high-value buyers hurts disproportionately.",
+      "recommendation": "Launch a targeted win-back programme (personal outreach for the top 100, a time-boxed offer for the rest) - not a blanket discount.",
+      "impact": {
+        "low": 10418.118619087903,
+        "base": 20836.237238175807,
+        "high": 31254.35585726371
+      },
+      "assumptions": [
+        "'At risk' = RFM recency score 1-2 with frequency and spend scores of 3+.",
+        "Win-back succeeds for 5% / 10% / 15% of these customers, restoring their historic annual profit.",
+        "Programme cost is excluded; it should be netted off before approval."
+      ],
+      "limitations": [
+        "Some customers may have lapsed for reasons outside the company's control (e.g. one-off purchases).",
+        "RFM bands use quintiles and tie-breaking, so borderline customers can move segments."
+      ],
+      "evidence": {
+        "n_at_risk": 360,
+        "annual_profit_at_stake": 208362.37238175806,
+        "top20_share": 0.580374736179745
+      }
+    },
+    {
+      "id": 4,
+      "short": "Returns",
+      "kind": "profit",
+      "title": "Electronics returns erase $175K of sales a year",
+      "finding": "Electronics has the highest return rate (11.8% of revenue) and 55% of all refunded revenue. Online orders return 10.7% of revenue versus 8.3% in stores and partner channels.",
+      "recommendation": "Fix the top return reasons in Electronics (product information, sizing/compatibility checks, packaging) and track return rate as a monthly KPI.",
+      "impact": {
+        "low": 3502.2378426602745,
+        "base": 7004.475685320549,
+        "high": 10506.713527980823
+      },
+      "assumptions": [
+        "Return volume in the category falls 10% / 20% / 30%.",
+        "Each avoided return becomes a kept sale at the category's margin, plus $12 handling cost saved per order (assumed)."
+      ],
+      "limitations": [
+        "The dataset has no return reason codes, so the fix itself is a hypothesis to validate.",
+        "Returned goods are assumed to be fully restocked at cost."
+      ],
+      "evidence": {
+        "category": "Electronics",
+        "return_rate": 0.11784760693602696,
+        "returned_revenue": 175435.53
+      }
+    },
+    {
+      "id": 5,
+      "short": "Peak season",
+      "kind": "planning",
+      "title": "November-December delivers 26% of a year's revenue - plan for it now",
+      "finding": "The next six months are forecast at $1.71M net revenue (range $1.44M-$1.97M). Nov-Dec 2026 alone is expected to bring $855K ($722K-$988K).",
+      "recommendation": "Stock and staff to the base case with contingency toward the high case; hold the 15% discount cap through peak so volume is not bought at a loss.",
+      "impact": null,
+      "forecast_range": {
+        "low": 1442797.4518904195,
+        "base": 1708521.1593632814,
+        "high": 1974244.8668361432
+      },
+      "assumptions": [
+        "Each month = same month last year x (1 + 11.4%) trailing growth.",
+        "Range = the 80th-percentile error from 45 back-tests (+/-16%)."
+      ],
+      "limitations": [
+        "Only 34 months of history: two Novembers, one full year-on-year comparison.",
+        "A seasonal-naive model ignores promotions, stock-outs and macro shocks.",
+        "Planning figure, not an incremental profit - excluded from the impact total."
+      ],
+      "evidence": {
+        "nov_dec_share": 0.25555087249394826,
+        "growth": 0.1139088508401298,
+        "band": 0.15552848498047855
+      }
+    }
+  ],
+  "total": {
+    "low": 26514.845164924074,
+    "base": 71406.68028857782,
+    "high": 108408.35823286671,
+    "pct_of_ltm_profit": {
+      "low": 0.030841298978338146,
+      "base": 0.08305817975297763,
+      "high": 0.1260974585072672
+    }
+  },
+  "forecast_info": {
+    "growth": 0.1139088508401298,
+    "band": 0.15552848498047855,
+    "backtest_points": 45,
+    "mape": 0.10680259210240421
+  }
+}

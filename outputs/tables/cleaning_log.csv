@@ -1,0 +1,9 @@
+step,rows
+Duplicate orders removed,208
+Rows dropped: unparseable date,0
+Rows dropped: missing / non-positive quantity,133
+Category labels standardised,1058
+Missing regions found,357
+  ...still 'Unknown' after recovery,9
+Raw rows,26208
+Clean rows,25867
